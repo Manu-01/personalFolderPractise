@@ -1,0 +1,79 @@
+<h2>Template driven form</h2>
+
+<form #userForm="ngForm" *ngIf="!showEdit" class="d-grid  row-gap-3 w-25 mx-auto border p-2 py-4 rounded">
+    <h4 class="mx-auto">Add new contact</h4>
+    <div class="w-50 mx-auto ">
+        <label>Name</label>
+        <input [(ngModel)]="user.name" placeholder="Enter Name" class="form-control mt-2 " type="text" name="name" />
+    </div>
+    <div class="w-50 mx-auto">
+        <label>Email</label>
+        <input [(ngModel)]=" user.email" class="form-control  mt-2" type=" text" placeholder="Enter email"
+            name="email" />
+    </div>
+    <button (click)="onsubmit()" class="btn btn-primary w-25 mx-auto">Submit</button>
+</form>
+
+<div *ngIf="userService.contacts().length > 0">
+    <p>
+        Total Contacts:<b> {{ userService.totalContacts() }}</b>
+    </p>
+</div>
+
+<ul *ngIf="!showEdit; else editTemplate">
+    <li *ngFor="let contact of userService.contacts()">
+        <p>
+            Name:
+
+            <b>
+                {{ contact.name }}
+            </b>
+        </p>
+
+        <p>
+            email:
+            <b>
+                {{ contact.email }}
+            </b>
+        </p>
+
+        <p>
+            id:
+            <b>
+                {{ contact.id }}
+            </b>
+        </p>
+        <div class="">
+
+            <button (click)="handleshowEdit(contact)" class="btn btn-primary me-5">Edit {{ contact.name }}</button>
+
+            <button (click)="handleDelete(contact.id)" class="btn btn-danger">Delete</button>
+        </div>
+    </li>
+</ul>
+
+<ng-template #editTemplate>
+    <form #userForm="ngForm" class="d-grid  row-gap-3 w-25 mx-auto border p-2 py-4 rounded">
+        <h4 class="mx-auto">Edit Contact</h4>
+        <div class="w-50 mx-auto ">
+            <label>Name</label>
+            <input [(ngModel)]="user.name" placeholder="Enter Name" class="form-control mt-2 " type="text" name="name"
+                value="user.name" />
+        </div>
+        <div class="w-50 mx-auto ">
+            <label>Email</label>
+            <input [(ngModel)]="user.email" type="text" placeholder="Enter Email" class="form-control mt-2 "
+                name="email" value="user.email" />
+        </div>
+
+        <div class="d-flex  w-50 mx-auto">
+
+            <button (click)="onUpdate()" class="btn btn-success  mx-auto">Update</button>
+            <button (click)="onCancel()" class="btn btn-danger mx-auto">Cancel</button>
+        </div>
+
+
+
+
+    </form>
+</ng-template>
